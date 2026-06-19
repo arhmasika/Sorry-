@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Apology for Sadia</title>
+
+  <style>
+    body {
+      background: linear-gradient(#ff9a9e, #ff4d6d);
+      text-align: center;
+      font-family: Arial;
+      overflow: hidden;
+      color: white;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 55px;
+      margin-top: 30px;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.2);
+      padding: 20px;
+      border-radius: 20px;
+      max-width: 800px;
+      margin: auto;
+      font-size: 22px;
+      line-height: 1.7;
+      min-height: 200px;
+      white-space: pre-wrap;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 15px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      background: white;
+      color: #ff4d6d;
+      font-weight: bold;
+    }
+
+    .emoji {
+      position: absolute;
+      font-size: 28px;
+      animation: fall 6s linear infinite;
+    }
+
+    @keyframes fall {
+      0% {transform: translateY(-10%);}
+      100% {transform: translateY(110vh);}
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: floatUp 2s ease-out forwards;
+    }
+
+    @keyframes floatUp {
+      0% {transform: translateY(0); opacity: 1;}
+      100% {transform: translateY(-200px); opacity: 0;}
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>😢🥺 I'm Truly Sorry Sadia 💖</h1>
+
+<div class="box" id="text"></div>
+
+<button onclick="forgiveMe()">💌 Please Forgive Me</button>
+
+<script>
+const message = `I want to sincerely apologize to you, Sadia.
+
+I know I made a mistake and I take full responsibility for my actions.
+
+It was never my intention to hurt you or make you feel bad.
+
+You are important, and I truly regret everything that happened.
+
+Please forgive me from my heart 😢🥺
+
+I hope we can move forward with peace and understanding.
+
+I am really sorry 💔`;
+
+let i = 0;
+function typeWriter() {
+  if (i < message.length) {
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(typeWriter, 40);
+  }
+}
+typeWriter();
+
+// Floating emojis
+const emojis = ["😢","🥺","💖","💔","🌸","✨"];
+for(let i=0;i<40;i++){
+  let div = document.createElement("div");
+  div.classList.add("emoji");
+  div.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+  div.style.left = Math.random()*100 + "vw";
+  div.style.animationDuration = (3 + Math.random()*5) + "s";
+  document.body.appendChild(div);
+}
+
+// Heart explosion
+function forgiveMe() {
+  for(let i=0;i<25;i++){
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.top = "80vh";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 2000);
+  }
+
+  alert("Thank you... I really appreciate it 🥺💖");
+}
+</script>
+
+</body>
+</html>
